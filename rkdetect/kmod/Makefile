@@ -1,5 +1,5 @@
 obj-m += rkdetect.o
-rkdetect-objs := main.o symbols.o baseline.o
+rkdetect-objs := main.o symbols.o baseline.o process.o
 
 KDIR ?= /lib/modules/$(shell uname -r)/build
 PWD  := $(shell pwd)

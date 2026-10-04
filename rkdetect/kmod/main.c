@@ -1,9 +1,9 @@
 /*
  * main.c — module init/exit.
  *
- * Phase 1 scope only: resolve symbols, capture baseline, log it,
- * tear down cleanly. No detection, no response engine yet — those
- * land in later phases per the project roadmap (docs/NOTES.md).
+ * Phase 1: resolve symbols, capture baseline.
+ * Phase 2 (in progress): hidden process detector running periodically.
+ * Response engine still not implemented — lands in Phase 3.
  */
 
 #include <linux/module.h>
@@ -15,7 +15,7 @@ static int __init rkdetect_init(void)
 {
 	int ret;
 
-	pr_info(RKD_TAG "loading (phase 1: baseline only)\n");
+	pr_info(RKD_TAG "loading (phase 2: baseline + process detector)\n");
 
 	ret = rkd_symbols_init();
 	if (ret)
@@ -27,12 +27,20 @@ static int __init rkdetect_init(void)
 		return ret;
 	}
 
+	ret = rkd_process_init();
+	if (ret) {
+		rkd_baseline_free();
+		rkd_symbols_exit();
+		return ret;
+	}
+
 	pr_info(RKD_TAG "loaded successfully\n");
 	return 0;
 }
 
 static void __exit rkdetect_exit(void)
 {
+	rkd_process_exit();
 	rkd_baseline_free();
 	rkd_symbols_exit();
 	pr_info(RKD_TAG "unloaded\n");

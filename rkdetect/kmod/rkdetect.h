@@ -39,4 +39,13 @@ void rkd_baseline_free(void);
 /* Returns true and fills *live_addr if entry nr differs from baseline. */
 bool rkd_baseline_check_entry(unsigned int nr, unsigned long *live_addr);
 
+/* ---- process.c -----------------------------------------------------
+ * Phase 2, detector 1: hidden process detection via cross-view diff.
+ * Starts a self-rearming periodic scan; logs confirmed findings via
+ * pr_warn. No chardev/userspace interface yet — that lands when the
+ * response engine (Phase 3) needs to consume findings.
+ */
+int rkd_process_init(void);
+void rkd_process_exit(void);
+
 #endif /* RKDETECT_H */
