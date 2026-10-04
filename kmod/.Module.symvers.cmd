@@ -1,1 +1,0 @@
-savedcmd_/home/j525/root-sentry/kmod/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/j525/root-sentry/kmod/Module.symvers -T /home/j525/root-sentry/kmod/modules.order -i Module.symvers -e 

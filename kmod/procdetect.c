@@ -130,6 +130,7 @@ static void candidate_add_or_bump(pid_t pid, const char *comm)
 			strscpy(hp->comm, c->comm, TASK_COMM_LEN);
 			pr_warn("rkdetect: HIDDEN PROCESS pid=%d comm=%s hits=%d\n",
 				hp->pid, hp->comm, hp->hit_count);
+			rkd_dispatch_response(RKD_THREAT_HIDDEN_PROC, hp->pid, 0, hp->comm);
 		}
 		/* Remove from candidates by swapping with last entry */
 		state->candidates[idx] =

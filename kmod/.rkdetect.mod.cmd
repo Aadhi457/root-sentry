@@ -1,1 +1,0 @@
-savedcmd_/home/j525/root-sentry/kmod/rkdetect.mod := printf '%s\n'   main.o symbols.o baseline.o procdetect.o chardev.o | awk '!x[$$0]++ { print("/home/j525/root-sentry/kmod/"$$0) }' > /home/j525/root-sentry/kmod/rkdetect.mod
