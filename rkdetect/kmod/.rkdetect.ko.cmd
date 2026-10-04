@@ -1,0 +1,1 @@
+savedcmd_rkdetect.ko := ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /usr/lib/modules/7.2.8-zen1-2-zen/build/scripts/module.lds -o rkdetect.ko rkdetect.o rkdetect.mod.o .module-common.o

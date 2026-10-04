@@ -1,0 +1,1 @@
+savedcmd_Module.symvers :=  /usr/lib/modules/7.2.8-zen1-2-zen/build/scripts/mod/modpost -M    -a    -N  -o Module.symvers -T modules.order -i /usr/lib/modules/7.2.8-zen1-2-zen/build/Module.symvers -e 
