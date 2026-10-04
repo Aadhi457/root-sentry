@@ -1,0 +1,1 @@
+savedcmd_/home/j525/root-sentry/kmod/rkdetect.ko := ld -r -m elf_x86_64 -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T scripts/module.lds -o /home/j525/root-sentry/kmod/rkdetect.ko /home/j525/root-sentry/kmod/rkdetect.o /home/j525/root-sentry/kmod/rkdetect.mod.o
