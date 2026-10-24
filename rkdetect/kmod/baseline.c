@@ -27,7 +27,7 @@ struct rkd_baseline rkd_bl = {
  * covers x86_64 kernels through 6.8 as of this writing — verify against
  * /usr/include/asm/unistd_64.h on your target and bump if needed.
  */
-#define RKD_MAX_SYSCALLS 450
+#define RKD_MAX_SYSCALLS 512
 
 int rkd_baseline_capture(void)
 {

@@ -7,6 +7,7 @@
 set -euo pipefail
 
 VM_NAME="${1:-rk-dev}"
+VM_USER="${VM_USER:-ryder}"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 VM_IP=$(virsh domifaddr "$VM_NAME" | awk '/ipv4/ {print $4}' | cut -d/ -f1)
@@ -15,12 +16,12 @@ if [[ -z "$VM_IP" ]]; then
 	exit 1
 fi
 
-echo "==> Syncing to ubuntu@${VM_IP}:~/rkdetect/"
+echo "==> Syncing to ${VM_USER}@${VM_IP}:~/rkdetect/"
 rsync -av --delete --exclude .git --exclude '*.ko' --exclude '*.o' \
-	"$REPO_DIR/" "ubuntu@${VM_IP}:~/rkdetect/"
+	"$REPO_DIR/" "${VM_USER}@${VM_IP}:~/rkdetect/"
 
 echo "==> Building and reloading on ${VM_NAME}"
-ssh "ubuntu@${VM_IP}" bash -s <<'REMOTE'
+ssh "${VM_USER}@${VM_IP}" bash -s <<'REMOTE'
 set -euo pipefail
 cd ~/rkdetect/kmod
 make clean

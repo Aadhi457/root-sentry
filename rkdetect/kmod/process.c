@@ -97,6 +97,9 @@ static void rkd_scan_once(struct work_struct *work)
 	}
 	rcu_read_unlock();
 
+	/* Validate tripwire canary integrity against View A */
+	rkd_canary_check(tasklist_bitmap);
+
 	/* View B: probe the PID lookup directly for every candidate PID.
 	 * Anything found here but missing from View A goes into
 	 * cur_hidden for this scan. */
@@ -116,6 +119,8 @@ static void rkd_scan_once(struct work_struct *work)
 			task = rkd_find_task_by_vpid(pid);
 			pr_warn(RKD_TAG "CONFIRMED hidden process: pid=%d comm=%s\n",
 				pid, task ? task->comm : "(gone)");
+			if (task)
+				rkd_dispatch_process_response(task, RKD_THREAT_PROCESS_CONFIRMED);
 			rcu_read_unlock();
 			confirmed++;
 		}

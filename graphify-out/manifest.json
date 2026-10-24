@@ -1,0 +1,56 @@
+{
+  "rkdetect/deploy/deploy.sh": {
+    "mtime": 1791136879.1606817,
+    "seen": 1792728183.2797415,
+    "ast_hash": "30db0484136e64126f29c08d8891bfcc",
+    "semantic_hash": "30db0484136e64126f29c08d8891bfcc"
+  },
+  "rkdetect/kmod/baseline.c": {
+    "mtime": 1791136879.1613896,
+    "seen": 1792728183.2797523,
+    "ast_hash": "625d48589ff87747bd64acb639504b25",
+    "semantic_hash": "625d48589ff87747bd64acb639504b25"
+  },
+  "rkdetect/kmod/main.c": {
+    "mtime": 1791136879.1614647,
+    "seen": 1792728183.279759,
+    "ast_hash": "d43f7be5b48945478f233c2511dc87ea",
+    "semantic_hash": "d43f7be5b48945478f233c2511dc87ea"
+  },
+  "rkdetect/kmod/process.c": {
+    "mtime": 1791136879.1609411,
+    "seen": 1792728183.2797625,
+    "ast_hash": "724b9bbac188414327d5bbd80eb71477",
+    "semantic_hash": "724b9bbac188414327d5bbd80eb71477"
+  },
+  "rkdetect/kmod/rkdetect.h": {
+    "mtime": 1791136879.1615226,
+    "seen": 1792728183.2797656,
+    "ast_hash": "acd1f424b9b892ffd012904dfeac2ecc",
+    "semantic_hash": "acd1f424b9b892ffd012904dfeac2ecc"
+  },
+  "rkdetect/kmod/rkdetect.mod.c": {
+    "mtime": 1791136879.1623225,
+    "seen": 1792728183.2797682,
+    "ast_hash": "013315899b81a89786766428f9c1d637",
+    "semantic_hash": "013315899b81a89786766428f9c1d637"
+  },
+  "rkdetect/kmod/symbols.c": {
+    "mtime": 1791136879.1616416,
+    "seen": 1792728183.2797709,
+    "ast_hash": "bdce55d63ffbeb4674e51bb3a8eaa368",
+    "semantic_hash": "bdce55d63ffbeb4674e51bb3a8eaa368"
+  },
+  "README.md": {
+    "mtime": 1790576358.6301558,
+    "seen": 1792728183.2797735,
+    "ast_hash": "36bac2e111a82239d6dabeed4aceb396",
+    "semantic_hash": "36bac2e111a82239d6dabeed4aceb396"
+  },
+  "rkdetect/docs/NOTES.md": {
+    "mtime": 1791136879.160806,
+    "seen": 1792728183.2797763,
+    "ast_hash": "9ef8366b27bd45f7189ed0cbcbcb2ed2",
+    "semantic_hash": "9ef8366b27bd45f7189ed0cbcbcb2ed2"
+  }
+}

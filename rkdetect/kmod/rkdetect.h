@@ -3,6 +3,7 @@
 
 #include <linux/types.h>
 #include <linux/kernel.h>
+#include <linux/sched.h>
 
 #define RKD_TAG "rkdetect: "
 
@@ -20,7 +21,7 @@ unsigned long rkd_lookup_name(const char *name);
 /* ---- baseline.c ---------------------------------------------------
  * Captures a trusted snapshot of syscall table pointers and kernel
  * text boundaries at module load time. This snapshot is what later
- * detectors (not yet implemented) compare live state against.
+ * detectors compare live state against.
  */
 struct rkd_baseline {
 	unsigned long **sys_call_table;
@@ -39,13 +40,63 @@ void rkd_baseline_free(void);
 /* Returns true and fills *live_addr if entry nr differs from baseline. */
 bool rkd_baseline_check_entry(unsigned int nr, unsigned long *live_addr);
 
+/* ---- canary.c -----------------------------------------------------
+ * Tripwire canary objects: spawns a monitored decoy task.
+ * Detects tasklist manipulation, list poisoning, or comm tampering.
+ */
+int rkd_canary_init(void);
+void rkd_canary_exit(void);
+bool rkd_canary_check(unsigned long *tasklist_bitmap);
+pid_t rkd_canary_get_pid(void);
+
+/* ---- response.c ---------------------------------------------------
+ * Phase 3: Weighted confidence scorer & tiered response engine.
+ */
+enum rkd_response_tier {
+	RKD_ACTION_ALERT      = 0, /* Passive alert and audit */
+	RKD_ACTION_RESCHEDULE = 1, /* Demote CPU priority (nice +19) */
+	RKD_ACTION_FREEZE     = 2, /* Freeze execution (SIGSTOP, reversible) */
+	RKD_ACTION_TERMINATE  = 3, /* Terminate execution (SIGKILL) */
+};
+
+enum rkd_threat_source {
+	RKD_THREAT_PROCESS_CANDIDATE = 1,
+	RKD_THREAT_PROCESS_CONFIRMED = 2,
+	RKD_THREAT_CANARY_TRIPPED    = 3,
+	RKD_THREAT_SYSCALL_REDIRECT  = 4,
+	RKD_THREAT_SYSCALL_HIJACK    = 5,
+};
+
+struct rkd_response_stats {
+	unsigned long alerts;
+	unsigned long throttled;
+	unsigned long frozen;
+	unsigned long terminated;
+	unsigned long restored_syscalls;
+};
+
+extern struct rkd_response_stats rkd_resp_stats;
+
+int rkd_response_init(void);
+void rkd_response_exit(void);
+
+int rkd_calculate_confidence(enum rkd_threat_source source);
+int rkd_dispatch_process_response(struct task_struct *task, enum rkd_threat_source source);
+int rkd_dispatch_canary_response(void);
+int rkd_dispatch_syscall_response(unsigned int nr, unsigned long live_addr, unsigned long orig_addr);
+
 /* ---- process.c -----------------------------------------------------
- * Phase 2, detector 1: hidden process detection via cross-view diff.
- * Starts a self-rearming periodic scan; logs confirmed findings via
- * pr_warn. No chardev/userspace interface yet — that lands when the
- * response engine (Phase 3) needs to consume findings.
+ * Hidden process detection via cross-view diff (View A vs View B).
  */
 int rkd_process_init(void);
 void rkd_process_exit(void);
+
+/* ---- syscall.c ----------------------------------------------------
+ * Active syscall table integrity scanner: periodic check against baseline
+ * and kernel text boundary validation.
+ */
+int rkd_syscall_init(void);
+void rkd_syscall_exit(void);
+int rkd_syscall_scan(void);
 
 #endif /* RKDETECT_H */
